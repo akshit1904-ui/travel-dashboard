@@ -56,16 +56,13 @@ Open the local URL printed in the terminal (usually `http://localhost:8501`). No
 
 ## Data and analytics workflow
 
-```mermaid
-flowchart LR
-    A[Excel booking workbook] --> B[pandas DataFrame]
-    B --> C[Calculate total cost and profit]
-    C --> D[Vehicle and client filters]
-    D --> E[KPI aggregations]
-    D --> F[Plotly charts]
-    D --> G[CSV export]
-    H[New booking form] --> A
-    I[Trip cost estimator] --> J[Suggested customer price]
+```text
+Excel bookings → pandas → calculate cost / profit → filter vehicle / client
+                                           ├─→ KPI summaries
+                                           ├─→ Plotly charts
+                                           └─→ CSV export
+New booking form → local Excel workbook
+Trip details → cost estimator → suggested price
 ```
 
 The application expects the following booking fields from the included `Tours_Travels_Sample_Dataset.xlsx` workbook and computes two additional metrics:
